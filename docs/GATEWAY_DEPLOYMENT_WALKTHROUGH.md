@@ -1,6 +1,6 @@
 # Walkthrough — YAOC2 Gateway Integration
 
-> **Branch:** `enterprise`  
+> **Branch:** `enterprise`
 > **Status:** Changes implemented by agent; final sync/deployment requires manual execution due to terminal environment limitations (nsjail).
 
 ---
@@ -28,7 +28,7 @@
 
 ## 🚀 Final Deployment (Manual Steps)
 
-Run the following commands on the host terminal (Dockge-CTI LXC — `192.168.101.169`).
+Run the following commands on the host terminal (Dockge-CTI LXC — `<DOCKGE_CTI_IP>`).
 
 ### Step 1: Create Directories & Set Permissions
 
@@ -63,7 +63,7 @@ curl http://localhost:5679/healthz
 
 ### Step 4: Configure n8n Native MCP Token
 
-1. Log in to the Gateway UI: `https://n8n-gateway.lab.threatresearcher.net`
+1. Log in to the Gateway UI: `https://n8n-gateway.example.com`
 2. Go to **Settings → Instance-level MCP**
 3. Generate a **Personal MCP Access Token**
 4. Store this token in Infisical:
@@ -81,7 +81,7 @@ curl http://localhost:5679/healthz
 | Check | Command / Action | Expected Result |
 |---|---|---|
 | Gateway health | `curl http://localhost:5679/healthz` | `{"status":"ok"}` |
-| Brain → Gateway reachability | From Brain LXC: `curl http://192.168.101.169:5679/healthz` | `{"status":"ok"}` |
+| Brain → Gateway reachability | From Brain LXC: `curl http://<DOCKGE_CTI_IP>:5679/healthz` | `{"status":"ok"}` |
 | MCP Bridge | Brain AI nodes list tools from Gateway SSE endpoint (`/rest/mcp/sse`) | Tool list returned without auth error |
 | Telegram trigger | In n8n UI — confirm consolidated Telegram trigger is **active only on the Gateway**, not the Brain | Single active trigger on Gateway |
 | Workflow activation | All four gateway workflows active: Policy Gateway, MISP Enrich, OpenCTI Sync, TheHive Case | Status ✅ in Gateway UI |
