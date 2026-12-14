@@ -166,7 +166,7 @@ systems directly.
 **Brain ↔ YAOC2 MCP tools**
 
 The Brain's agents call YAOC2-controlled CTI tools only via MCP:
-- MCP endpoint: `https://gateway.lab.threatresearcher.net/rest/mcp/sse`
+- MCP endpoint: `https://gateway.example.com/rest/mcp/sse`
 - Auth: `Authorization: Bearer {{ $env.GATEWAY_MCP_TOKEN }}` — store in `/opt/n8n.env` on the Brain LXC, rotate via Infisical.
 - MCP tools represent virtual actions (`misp_enrich`, `opencti_sync`, etc.); the actual implementations live as sandbox workflows in this repo.
 
@@ -219,7 +219,7 @@ Required env vars for the Heartbeat:
 | `EVOLUTION_INSTANCE_NAME` | Evolution instance name |
 | `EVOLUTION_API_KEY` | Evolution API key |
 | `TELEGRAM_BOT_TOKEN` | Telegram Bot token |
-| `BRAIN_N8N_URL` | Brain n8n internal URL (default: `http://192.168.101.168:5678`) |
+| `BRAIN_N8N_URL` | Brain n8n internal URL (default: `http://<N8N_LXC_IP>:5678`) |
 | `BRAIN_N8N_API_KEY` | Brain n8n API key (Settings → API) |
 
 ### Known limitations of ngrok free tier
