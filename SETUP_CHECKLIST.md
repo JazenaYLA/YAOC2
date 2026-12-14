@@ -1,7 +1,7 @@
 # Setup Checklist — YAOC2
 
-> **Last updated:** 2026-03-24  
-> **Antigravity shortcut:** See `docs/ANTIGRAVITY_RECONFIGURE.md` for fully automated deployment.  
+> **Last updated:** 2026-03-24
+> **Antigravity shortcut:** See `docs/ANTIGRAVITY_RECONFIGURE.md` for fully automated deployment.
 > **n8n platform checklist:** See [`n8n-ecosystem-unified/SETUP_CHECKLIST.md`](https://github.com/JazenaYLA/n8n-ecosystem-unified/blob/main/SETUP_CHECKLIST.md)
 
 ---
@@ -133,7 +133,7 @@ systemctl restart n8n
 Bad Request: bad webhook: Failed to resolve host: Name or service not known
 ```
 
-**Root cause:** n8n's `WEBHOOK_URL` is set to an internal-only hostname (e.g. `n8n.lab.threatresearcher.net`) that is not publicly resolvable by Telegram's servers. Both Telegram and WhatsApp Cloud integrations require a **public HTTPS URL** that Telegram/Meta can reach to deliver webhook events.
+**Root cause:** n8n's `WEBHOOK_URL` is set to an internal-only hostname (e.g. `n8n.example.com`) that is not publicly resolvable by Telegram's servers. Both Telegram and WhatsApp Cloud integrations require a **public HTTPS URL** that Telegram/Meta can reach to deliver webhook events.
 
 **Fix — Option A: Cloudflare Tunnel (recommended, permanent)**
 
