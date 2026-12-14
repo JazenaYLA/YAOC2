@@ -1,6 +1,6 @@
 # Implementation Divergence: ThreatLabs CTI Stack (Enterprise)
 
-> **Last updated:** March 2026  
+> **Last updated:** March 2026
 > **Purpose:** Ground truth for future architectural proposals. Summarizes where the live implementation diverges from earlier conceptual designs found in `docs/review`.
 
 ---
@@ -31,7 +31,7 @@
 
 ### Live Implementation Divergence
 
-- **Unified Persistence**: Both the Brain (systemd LXC at `192.168.101.168`) and Gateway (Docker-based `yaoc2-gateway`) have been migrated to a shared **PostgreSQL backend** (`infra-postgres`) using isolated schemas (`n8n_brain` and `n8n_gateway`).
+- **Unified Persistence**: Both the Brain (systemd LXC at `<N8N_LXC_IP>`) and Gateway (Docker-based `yaoc2-gateway`) have been migrated to a shared **PostgreSQL backend** (`infra-postgres`) using isolated schemas (`n8n_brain` and `n8n_gateway`).
 - **Unified Trust Model**: By sharing the Postgres backend, both instances share credentials and maintain a unified execution log across the Brain-Gateway split.
 - **Native MCP Bridge**: Instead of purely relying on external skill templates, the Gateway hosts a **native n8n-based MCP server** (`/rest/mcp/sse`) with `N8N_BLOCK_MCP_ACCESS=true`.
 - **Receptionist Pattern**: The Gateway uses "Canonical Listeners" (Receptionists) to receive external triggers (WhatsApp/Telegram) and bridge them to the Brain's reasoning engine.
@@ -71,8 +71,8 @@
 
 | Layer | Host | Role |
 |---|---|---|
-| **Intelligence Layer** | n8n Brain — LXC `192.168.101.168` | Orchestrates reasoning and tiered routing |
-| **Policy/Ingress Layer** | yaoc2-gateway — Docker `192.168.101.169` | Handles webhooks, ngrok, and tool exposure |
+| **Intelligence Layer** | n8n Brain — LXC `<N8N_LXC_IP>` | Orchestrates reasoning and tiered routing |
+| **Policy/Ingress Layer** | yaoc2-gateway — Docker `<DOCKGE_CTI_IP>` | Handles webhooks, ngrok, and tool exposure |
 | **Data Layer** | `infra-postgres` (Postgres 17) + `infra-valkey` | Unified state for n8n, OpenAEV, FlowIntel, OpenClaw |
 
 ---
@@ -84,12 +84,12 @@
 | Service | Host | Notes |
 |---|---|---|
 | **Wazuh** | Dedicated LXC | Running as native systemd services: `wazuh-manager`, `wazuh-indexer`, `wazuh-dashboard`. Not containerized. |
-| **Cortex** | `192.168.101.198` | Running in a local Dockge instance on its LXC. |
+| **Cortex** | `<INTERNAL_IP>` | Running in a local Dockge instance on its LXC. |
 | **AIL Framework** | Dedicated LXC | Installed in `/opt/AIL-framework` (or similar path). |
-| **n8n Brain** | `192.168.101.168` | systemd-based native service, pointing to shared `infra-postgres` on the Docker host. |
+| **n8n Brain** | `<N8N_LXC_IP>` | systemd-based native service, pointing to shared `infra-postgres` on the Docker host. |
 | **OpenClaw** | PCT 112 | Configured in `infra` database but LXC was **unreachable during audit** — gap to investigate. |
 
-### Docker Stack Divergences (Dockge-CTI — `192.168.101.169`)
+### Docker Stack Divergences (Dockge-CTI — `<DOCKGE_CTI_IP>`)
 
 | Stack | Key Divergence |
 |---|---|
