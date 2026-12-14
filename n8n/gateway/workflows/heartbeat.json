@@ -109,7 +109,7 @@
     },
     {
       "parameters": {
-        "url": "={{ ($env.BRAIN_N8N_URL ?? 'http://192.168.101.168:5678') + '/api/v1/workflows?active=true&limit=50' }}",
+        "url": "={{ ($env.BRAIN_N8N_URL ?? 'http://192.0.2.10:5678') + '/api/v1/workflows?active=true&limit=50' }}",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -171,7 +171,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const brainUrl = $env.BRAIN_N8N_URL ?? 'http://192.168.101.168:5678';\nconst apiKey = $env.BRAIN_N8N_API_KEY;\nif (!apiKey) throw new Error('Heartbeat: BRAIN_N8N_API_KEY not set');\nconst ids = $input.first().json.bounce_ids ?? [];\nconst results = [];\nfor (const id of ids) {\n  try {\n    await $helpers.httpRequest({\n      method: 'PATCH',\n      url: `${brainUrl}/api/v1/workflows/${id}`,\n      headers: { 'X-N8N-API-KEY': apiKey, 'Content-Type': 'application/json' },\n      body: JSON.stringify({ active: false })\n    });\n    await new Promise(r => setTimeout(r, 800));\n    await $helpers.httpRequest({\n      method: 'PATCH',\n      url: `${brainUrl}/api/v1/workflows/${id}`,\n      headers: { 'X-N8N-API-KEY': apiKey, 'Content-Type': 'application/json' },\n      body: JSON.stringify({ active: true })\n    });\n    results.push({ id, bounced: true });\n    console.log('[Heartbeat] Bounced workflow:', id);\n  } catch(e) {\n    results.push({ id, bounced: false, error: e.message });\n    console.warn('[Heartbeat] Failed to bounce workflow ' + id + ':', e.message);\n  }\n}\nreturn [{ json: { bounce_results: results, completed_at: new Date().toISOString() } }];",
+        "jsCode": "const brainUrl = $env.BRAIN_N8N_URL ?? 'http://192.0.2.10:5678';\nconst apiKey = $env.BRAIN_N8N_API_KEY;\nif (!apiKey) throw new Error('Heartbeat: BRAIN_N8N_API_KEY not set');\nconst ids = $input.first().json.bounce_ids ?? [];\nconst results = [];\nfor (const id of ids) {\n  try {\n    await $helpers.httpRequest({\n      method: 'PATCH',\n      url: `${brainUrl}/api/v1/workflows/${id}`,\n      headers: { 'X-N8N-API-KEY': apiKey, 'Content-Type': 'application/json' },\n      body: JSON.stringify({ active: false })\n    });\n    await new Promise(r => setTimeout(r, 800));\n    await $helpers.httpRequest({\n      method: 'PATCH',\n      url: `${brainUrl}/api/v1/workflows/${id}`,\n      headers: { 'X-N8N-API-KEY': apiKey, 'Content-Type': 'application/json' },\n      body: JSON.stringify({ active: true })\n    });\n    results.push({ id, bounced: true });\n    console.log('[Heartbeat] Bounced workflow:', id);\n  } catch(e) {\n    results.push({ id, bounced: false, error: e.message });\n    console.warn('[Heartbeat] Failed to bounce workflow ' + id + ':', e.message);\n  }\n}\nreturn [{ json: { bounce_results: results, completed_at: new Date().toISOString() } }];",
         "mode": "runOnceForAllItems"
       },
       "name": "Bounce Receptionist Workflows",
